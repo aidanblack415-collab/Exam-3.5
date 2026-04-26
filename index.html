@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extracted Cornerstone Review Test</title>
+<style>
+  body{font-family:Arial, sans-serif;background:#0f1117;color:#f1f1f1;margin:0;padding:20px;}
+  .wrap{max-width:1000px;margin:0 auto;}
+  h1{margin-bottom:5px;}
+  .note{color:#b7b7b7;margin-bottom:22px;}
+  .question{background:#1b2130;border:1px solid #323a4d;border-radius:10px;padding:16px;margin:16px 0;}
+  .question h3{font-size:17px;margin-top:0;line-height:1.35;}
+  label{display:block;background:#252d3f;margin:7px 0;padding:9px;border-radius:7px;cursor:pointer;}
+  label:hover{background:#313b52;}
+  button{background:#557cff;color:white;border:none;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer;margin:18px 8px 18px 0;}
+  .result{font-size:20px;font-weight:bold;margin:18px 0;}
+  .explain{display:none;margin-top:10px;padding:10px;border-radius:6px;}
+  .correct{background:#123d24;color:#a7ffbd;}
+  .wrong{background:#4a1d1d;color:#ffb4b4;}
+  .answerKey{display:none;background:#151a24;border:1px solid #323a4d;border-radius:10px;padding:15px;margin-top:20px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Extracted Cornerstone Review Test</h1>
+<p class="note">Built from the readable questions in your screenshots. Select answers, submit, and review corrections.</p>
+<form id="quiz"></form>
+<button type="button" onclick="gradeQuiz()">Submit Test</button>
+<button type="button" onclick="showKey()">Show Answer Key</button>
+<div id="score" class="result"></div>
+<div id="key" class="answerKey"></div>
+</div>
+<script>
+const questions = [
+{q:"In a diverse work place, “change is inevitable.”",a:["Growth is usually a failure","Growth is optional","Growth is easy","Growth is unnecessary"],c:1},
+{q:"Regarding the commission of a crime, Members of Congress have:",a:["Limited immunity","Special immunity","Conditional immunity","No immunity"],c:3},
+{q:"What is the first step with communicating the RAIN / LCAN phase of the process?",a:["Lacrimation","Location - specific to general","Location - general to specific","Latitude"],c:2},
+{q:"What are the isolation distances for each state of matter?",a:["25ft - solids, 50ft - liquid, 100ft - gas","75ft - solids, 150ft - liquid, 300ft - gas","1000ft - solid, 200ft - liquid, 400ft - gas","200ft - solid, 400ft - liquid, 800ft - gas"],c:1},
+{q:"If the subject is being taken into custody for mental observation and has suffered physical injuries that require medical attention, the subject should be transported to:",a:["CPEP","Central Cell Block","Prisoner Processing","George Washington Hospital"],c:3},
+{q:"When it has been determined that an individual requires emergency hospitalization for mental observation, the committing officer will draw a CFN and CCN, initiate a Sick Person MO to Hospital report in MARK 43, and complete:",a:["PD-163 Arrest Report","PD-313 Arrestee Injury/Illness Report","FD-12 Emergency Hospitalization Form","PD-76 Contact / Stop Report"],c:2},
+{q:"If the decision is made to take an EDP into custody for mental observation, they will be transported to:",a:["George Washington Hospital","Central Cell Block","Back to their residence","D.C. General (CPEP)"],c:3},
+{q:"If an arrestee claims to be ill and needs to take a pain reliever, you should:",a:["Ask the prisoner processing clerk for medicine out of the first aid kit and give it to the arrestee","Tell the arrestee they are not allowed medicine and must wait until release","Have them transported to the hospital where an authorized medical practitioner can give them what they need","Ignore them and continue with the arrest process"],c:2},
+{q:"The term “papering” refers to:",a:["Rolling a marijuana cigarette / violation of the UCSA","The news media’s coverage of an officer’s arrest","The presentation of an arresting officer’s case to the appropriate prosecutor","The issuance of a traffic ticket to a motorist"],c:2},
+{q:"During the arrest process, how many times should the prisoner be searched?",a:["Once","Twice","Three times","Four times"],c:2},
+{q:"The preferred formation for responding to an active shooter incident indoors is:",a:["A square","A diamond or T","A rectangle","A safety circle"],c:1},
+{q:"When stacked outside of a room ready to make entry, who gives the command to “MOVE”?",a:["The point man","The second officer in the stack","The third officer in the stack","The team leader"],c:1},
+{q:"What element is missing from the NICER concept? Neutralize, _____, Contain, Evaluate, Report.",a:["Interrupt","Immobilize","Isolate","Interdict"],c:2},
+{q:"What is the primary objective in an active threat response?",a:["Assemble an emergency entry team","Neutralizing the threat","Rescue victims","Establish a perimeter"],c:1},
+{q:"During an incident, an authority structure in which the role of Incident Commander is shared by two or more individuals, speaking with one voice for the entire incident, is called:",a:["Capitol Police Board","A democracy","Unified command","Incident command"],c:2},
+{q:"The green flashing light on an Emergency Response Vehicle signifies:",a:["Helicopter landing area","Staging area","Triage area","Incident Command post"],c:3},
+{q:"The organizational component within ICS responsible for providing support and services to the incident is:",a:["Incident Commander","Liaison Officer","Food Services Unit","Logistics Section Chief"],c:3},
+{q:"During a 10-100S situation, where probable cause exists that a suspect represents an immediate threat of death or serious bodily injury and deadly force is justified, your firearm should be directed:",a:["High center mass of the subject","Pelvic area where explosives are less likely","To the head of the suspect","Do not engage or direct weapon fire at the 10-100S suspect"],c:2},
+{q:"In a 10-100S situation, the Charlie officer has the main responsibility for:",a:["Immediately engaging the threat","Looking for secondary devices and suspect support personnel","Attempting to control media coverage","Allowing high-ranking staff members to provide input and control perimeter positions"],c:1},
+{q:"When first declaring a 10-100, which information best describes what should be transmitted?",a:["Your location and the location of the package","The location of the package, description of the package, and a safe route of approach for responding units","A description of the package and a safe route of approach for responding units","The location of the package, your location, a description of the package, and a safe route of approach for responding units"],c:3},
+{q:"During a 10-100 incident, responding units such as CERT, HDS, and D.C. Fire should respond to the:",a:["Command Post","Rally Point","Staging Area","Assembly Area"],c:2},
+{q:"Which of these extremist movements are typically hostile towards law enforcement officers?",a:["Anti-government militia groups","Sovereign Citizens","Boogaloo Movement","All of the above"],c:3},
+{q:"Some lone actor terrorists created ________, which inspired other lone actor terrorist attacks.",a:["Online manifestos","Pamphlets","Homemade firearms","Video games"],c:0},
+{q:"What do Boogaloo extremists want?",a:["U.S. Military to leave the Middle East","A second civil war in the United States","A new government similar to Nazi Germany","Independence from the United Kingdom"],c:1},
+{q:"What was the intended target of United Flight 93, which crashed in a field in Pennsylvania on September 11, 2001?",a:["The Empire State Building","The White House","The United States Capitol","CIA Headquarters"],c:2},
+{q:"Edged weapon attacks primarily target crowds of civilians and ________?",a:["Politicians","Critical infrastructure","Religious figures","Police Officers"],c:3},
+{q:"How do terrorist organizations use the Internet?",a:["Training, Entertainment, YouTube","Surveillance, Worship, Training","Recruiting, Training, Communication","Motivation, Worship, Procurement"],c:2},
+{q:"What is the first thing you should do if you suspect you have a possible 10-100 device?",a:["Contact the Hazardous Devices Section on the radio","Secure the area","Contact the Watch Commander","Contact your supervisor"],c:1},
+{q:"While x-raying an item, you determine it may be an explosive device. What should you do with the item?",a:["Place the item on the floor","Leave the item in the machine","Place the item in the trash can to control the blast","Transport the item to the office"],c:1},
+{q:"Low explosives can be initiated by:",a:["Heat, Shock, and Friction","Dosimeter","Radio","Water"],c:0},
+{q:"The appropriate person to bring a punitive justice charge is:",a:["The officer who makes the arrest","The Chief of Police or Sheriff of the originating agency","The officer who originated the warrant","The judge who issued the warrant"],c:1},
+{q:"The proper sequence to run a driver’s permit ONLY is:",a:["Full name, DOB, race/sex, state issuing permit, permit number","State issuing the permit, permit number, full name, DOB, race and sex","Full name, DOB, race/sex, social security number","State issuing the tag, tag number, expiration displayed, and vehicle make/model"],c:1},
+{q:"When responding to a distress alarm in Room 242 of the Russell Senate Office Building, you discover the alarm box is likely being moved by Architect of the Capitol staff. What is the proper procedure?",a:["Reset the alarm and leave it in place","Retrieve the alarm box and turn it into the Detail office and notify communications","Leave the alarm box in place and advise staff to notify the Speaker’s office","Call Communications and have them reset the alarm"],c:1},
+{q:"While either on or off duty, members of the USCP have full authority to:",a:["Make arrests for any offenses occurring within Capitol Grounds","Make arrests for any offenses occurring within the Extended Jurisdiction Zone","Make arrests for any offenses occurring outside Capitol Grounds","Make arrests for any offenses occurring outside the Extended Jurisdiction Zone"],c:0},
+{q:"Officer Lane determines Manny is a danger to himself and others, listens to several of Manny’s statements, and decides to commit Manny for mental observation. What is the proper USCP procedure regarding transportation and custody?",a:["Officer Lane should call DCFD and have them transport Manny to CPEP","Officer Lane should handcuff Manny, conduct a thorough search of his person and belongings, and Manny should be transported to CPEP by police after the search","Handcuffs should not be used because this would violate constitutional rights","Officer Lane should notify CPEP, which will send a commitment team to handle search and transportation"],c:1},
+{q:"The customary beliefs, social forms and material traits of a racial, religious, or social group is:",a:["Idealistic","Culture","Ethics","None of the above"],c:1},
+{q:"The minimum legal requirement necessary for a police officer to conduct a frisk is best identified as which statement?",a:["The officer needs reasonable suspicion that the detainee may be armed and dangerous","The officer needs probable cause that the detainee may be armed and dangerous","The officer needs mere suspicion that the detainee may be armed and dangerous","The officer needs only a hunch that the detainee may be armed and dangerous"],c:0},
+{q:"Prior to entering an area where other officers could be present in an active threat situation, you should:",a:["Announce “BLUE” several times and listen for a response","Extend your non-weapon hand and give a thumbs up","Ensure your weapon is not pointed at other officers","All of the above"],c:3},
+{q:"Who’s responsibility is it to communicate to the dispatcher when moving in the diamond formation?",a:["Right or left flanker","Point","Team leader","Rear guard"],c:2},
+{q:"Officers may use deadly force when he/she reasonably believes:",a:["The action is taken against a person who has committed a misdemeanor","The action taken is in immediate defense of human life","The Department will support them and their actions","The punishment fits the crime"],c:1},
+{q:"Tennessee v. Garner requires that officers give a warning before using deadly force if:",a:["The officer has a tactical advantage","There are bystanders that need to take cover","It is feasible to give a warning","The suspect is unaware of the officer’s presence"],c:2},
+{q:"The officer needs to only select a level of force that:",a:["Avoids the use of an impact weapon","Has no chance of causing injury to the subject","Is the lowest level","Is objectively reasonable"],c:3},
+{q:"Persons arrested for “Simple Assault - Domestic Violence” should be:",a:["Given Citation Release","Treated as a Lock-Up","Can bond out that evening","Pay the collateral fine and be released"],c:1},
+{q:"If you observed the operator of a moving vehicle performing the following, which should be considered distracted driving according to the law?",a:["Terminating a phone call","Placing an emergency call to 911","A law enforcement officer calling his supervisor","Text messaging on their cell phone"],c:3},
+{q:"You are on patrol when you observe a vehicle with lost DC tags that expired two months ago. After contacting the state, you discover the owner purchased the vehicle from his neighbor but has never gotten the vehicle registered in DC. Communications verifies the vehicle is titled in the driver’s name. What should you do?",a:["Write an NOI for unregistered vehicle less than 30 days","Write NOIs for Unregistered Vehicle more than 30 days and Dead Tags, and tow the vehicle","Write NOIs for Spurious Tags and Unregistered Vehicle more than 30 days, and tow the vehicle","Write NOIs for Dead Tags and No Valid Permit and allow the driver to leave"],c:1},
+{q:"While on patrol, you conduct a traffic stop on a vehicle on Independence Avenue SW. The registration is current and displayed correctly. The driver admits they bought the vehicle from a family member but never updated the registration, and the tags still belong to the old owner. What is the most appropriate charge?",a:["Failure to Display Current Tags","No Valid Permit","Spurious (Altered) Tags","Dead Tags"],c:3},
+{q:"You are working the Walk Through Magnetometer in Longworth. During screening, a woman removes a knife from her boot and says she always carries it for self-protection. What is the best charge?",a:["Assault on Police Officer Misdemeanor (APO)","Disorderly Conduct (Public Buildings)","Carrying Dangerous Weapon (CDW)","Simple Assault"],c:2},
+{q:"Temporary Protection Orders are good for how many days?",a:["10 days","12 days","15 days","14 days"],c:3}
+];
+
+const form = document.getElementById("quiz");
+questions.forEach((item, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<h3>${i+1}. ${item.q}</h3>`;
+  item.a.forEach((choice, j) => {
+    div.innerHTML += `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${choice}</label>`;
+  });
+  div.innerHTML += `<div id="exp${i}" class="explain"></div>`;
+  form.appendChild(div);
+});
+
+function gradeQuiz(){
+  let score = 0;
+  questions.forEach((item, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const exp = document.getElementById(`exp${i}`);
+    exp.style.display = "block";
+    if(selected && Number(selected.value) === item.c){
+      score++;
+      exp.className = "explain correct";
+      exp.innerHTML = "Correct.";
+    } else {
+      exp.className = "explain wrong";
+      exp.innerHTML = `Incorrect. Correct answer: ${String.fromCharCode(65+item.c)}. ${item.a[item.c]}`;
+    }
+  });
+  const pct = Math.round((score/questions.length)*100);
+  document.getElementById("score").innerHTML = `Score: ${score}/${questions.length} (${pct}%)`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showKey(){
+  const key = document.getElementById("key");
+  key.style.display = "block";
+  key.innerHTML = "<h2>Answer Key</h2>" + questions.map((q,i)=>`${i+1}. ${String.fromCharCode(65+q.c)} — ${q.a[q.c]}`).join("<br>");
+}
+</script>
+</body>
+</html>
